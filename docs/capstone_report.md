@@ -296,7 +296,7 @@ All notebooks are validated with `nbformat` and use the same seed and configurat
 
 ## 6.4 GitHub
 
-The project repository is `github.com/userkindo/campus-attendance-intelligence`. Phase commits separate the dataset and configuration, preprocessing, feature engineering, model tracking, dashboards and report. The sibling project `novacart-churn-intelligence` is untouched; this is a separate repository with its own theme, data and artifacts.
+The project repository is `github.com/gurnoorkaur-sudo/campus-attendance-intelligence`. Phase commits separate the dataset and configuration, preprocessing, feature engineering, model tracking, dashboards and report. The sibling project `novacart-churn-intelligence` is untouched; this is a separate repository with its own theme, data and artifacts.
 
 # 7. Conclusion
 

@@ -119,7 +119,7 @@ def _cover(story: list) -> None:
         "Course": "AML001 - Data Handling, Visualization & Feature Engineering",
         "Student": "user Kindo",
         "Project": "Campus attendance intelligence",
-        "Repository": "github.com/userkindo/campus-attendance-intelligence",
+        "Repository": "github.com/gurnoorkaur-sudo/campus-attendance-intelligence",
         "Data": "100% synthetic (seed 42)",
         "Date": "November 2026",
     }

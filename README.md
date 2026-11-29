@@ -4,7 +4,7 @@ End-to-end synthetic early-warning system that predicts which students are likel
 
 > **All data is 100% synthetic and generated locally from seed 42.** No real student, institution, attendance record, mark, advising note or LMS event is used. The mock REST API serves generated records only.
 
-**Repository:** <https://github.com/userkindo/campus-attendance-intelligence>  
+**Repository:** <https://github.com/gurnoorkaur-sudo/campus-attendance-intelligence>  
 **Capstone report:** [DOCX](docs/Campus_Attendance_Capstone_Report.docx) · [PDF](docs/Campus_Attendance_Capstone_Report.pdf) · [source](docs/capstone_report.md)
 
 ---
@@ -30,7 +30,7 @@ Campus advisors need a weekly ranked list of students to contact before attendan
 Requires Python 3.12+ and [`uv`](https://docs.astral.sh/uv/).
 
 ```powershell
-git clone https://github.com/userkindo/campus-attendance-intelligence.git
+git clone https://github.com/gurnoorkaur-sudo/campus-attendance-intelligence.git
 cd campus-attendance-intelligence
 uv sync --extra dev
 uv run python -m campus_attendance.cli --stage all
