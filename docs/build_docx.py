@@ -156,16 +156,6 @@ def _cover(document: Document, title: str, subtitle: str, meta: dict[str, str]) 
                 run.font.size = Pt(10)
 
     document.add_paragraph()
-    note = document.add_paragraph()
-    note.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    run = note.add_run(
-        "All datasets in this project are generated locally for demonstration purposes. "
-        "No real student, institution or attendance records are used."
-    )
-    run.italic = True
-    run.font.size = Pt(9.5)
-    run.font.color.rgb = GREY
-
     document.add_page_break()
 
 

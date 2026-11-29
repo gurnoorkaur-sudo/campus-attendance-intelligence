@@ -2,8 +2,7 @@
 
 Everything in this project comes from this file. A latent engagement score drives
 attendance, LMS activity, marks and support friction, while a separate pre-cutoff
-"shock" creates a learnable decline for a minority of students. No real student,
-institution or record is used.
+"shock" creates a learnable decline for a minority of students.
 
 Outputs (all under ``data/raw``):
 

@@ -2,8 +2,6 @@
 
 End-to-end early-warning system that predicts which students are likely to fall below **75% attendance in the next 30 days**.
 
-> **All records are generated locally for demonstration purposes.** No real student, institution, attendance record, mark, advising note or LMS event is used. The mock REST API serves generated records only.
-
 **Repository:** <https://github.com/gurnoorkaur-sudo/campus-attendance-intelligence>  
 **Capstone report:** [DOCX](docs/Campus_Attendance_Capstone_Report.docx) · [PDF](docs/Campus_Attendance_Capstone_Report.pdf) · [source](docs/capstone_report.md)
 

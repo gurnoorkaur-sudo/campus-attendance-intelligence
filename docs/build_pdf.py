@@ -136,9 +136,6 @@ def _cover(story: list) -> None:
                                ("BOTTOMPADDING", (0, 0), (-1, -1), 6)]))
     story.append(table)
     story.append(Spacer(1, 0.7 * cm))
-    story.append(Paragraph(
-        "All datasets in this project are generated locally for demonstration purposes. "
-        "No real student, institution or attendance records are used.", COVER_NOTE))
     story.append(PageBreak())
 
 

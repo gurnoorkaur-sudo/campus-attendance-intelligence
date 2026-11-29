@@ -38,7 +38,7 @@ page = st.sidebar.radio(
     "Navigate",
     ["Executive overview", "Segments and risk", "Risk drivers", "Data quality"],
 )
-st.sidebar.caption("Demonstration data · cutoff " + cfg.cutoff_date)
+st.sidebar.caption("Cutoff " + cfg.cutoff_date)
 
 if page == "Executive overview":
     st.title("Executive overview")

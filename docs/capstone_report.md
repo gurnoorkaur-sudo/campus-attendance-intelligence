@@ -2,8 +2,6 @@
 
 This capstone builds an end-to-end, reproducible early-warning system for student attendance. The business question is: **which students are likely to fall below 75% attendance in the next 30 days?** The answer is operationalised as a binary target (`at_risk`) at a fixed cutoff of **2025-03-31**, using only information available on or before that date.
 
-All records are **generated locally for demonstration purposes**. No real student, institution, attendance record, mark, advising note or LMS event was used. The mock REST endpoint and the offline JSON fallback exist only to demonstrate acquisition patterns; both serve generated records.
-
 The delivered system covers the four capstone units:
 
 | Unit | Course checkpoint | What is delivered here |
