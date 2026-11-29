@@ -1,0 +1,53 @@
+{
+  "model": "random_forest",
+  "target": "at_risk",
+  "features": 62,
+  "threshold": 0.42,
+  "metrics": {
+    "roc_auc": 0.7894254628745944,
+    "pr_auc": 0.39856101794381865,
+    "precision": 0.37894736842105264,
+    "recall": 0.4645161290322581,
+    "f1": 0.41739130434782606,
+    "brier": 0.12392531973051547,
+    "threshold": 0.42,
+    "tp": 72,
+    "fp": 118,
+    "tn": 727,
+    "fn": 83
+  },
+  "comparison": [
+    {
+      "model": "random_forest",
+      "cv_roc_auc": 0.7902557740026724,
+      "cv_pr_auc": 0.43694652959588015,
+      "cv_f1": 0.3941383975798353,
+      "fit_seconds": 0.7297939777374267
+    },
+    {
+      "model": "hist_gradient_boosting",
+      "cv_roc_auc": 0.7797766749379653,
+      "cv_pr_auc": 0.42988719855762214,
+      "cv_f1": 0.34998355169292483,
+      "fit_seconds": 2.959301710128784
+    },
+    {
+      "model": "logistic_regression",
+      "cv_roc_auc": 0.7846845772093911,
+      "cv_pr_auc": 0.42057272113435273,
+      "cv_f1": 0.43323310800976156,
+      "fit_seconds": 0.1793027400970459
+    }
+  ],
+  "top_decile": {
+    "decile": 1.0,
+    "students": 100.0,
+    "at_risk_students": 42.0,
+    "at_risk_rate": 0.42,
+    "lift": 2.7096774193548385,
+    "cumulative_capture": 0.2709677419354839
+  },
+  "cutoff": "2025-03-31",
+  "label_window_days": 30,
+  "seed": 42
+}
