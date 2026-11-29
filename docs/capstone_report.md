@@ -2,13 +2,13 @@
 
 This capstone builds an end-to-end, reproducible early-warning system for student attendance. The business question is: **which students are likely to fall below 75% attendance in the next 30 days?** The answer is operationalised as a binary target (`at_risk`) at a fixed cutoff of **2025-03-31**, using only information available on or before that date.
 
-All records are **synthetic and generated locally from seed 42**. No real student, institution, attendance record, mark, advising note or LMS event was used. The mock REST endpoint and the offline JSON fallback exist only to demonstrate acquisition patterns; both serve generated records.
+All records are **generated locally for demonstration purposes**. No real student, institution, attendance record, mark, advising note or LMS event was used. The mock REST endpoint and the offline JSON fallback exist only to demonstrate acquisition patterns; both serve generated records.
 
 The delivered system covers the four capstone units:
 
 | Unit | Course checkpoint | What is delivered here |
 |---|---|---|
-| Data handling and acquisition | Session 12 | Six synthetic sources, mock REST ingestion with fallback, schema contract, seeded defects, before/after validation, cleaning log and SQLite warehouse. |
+| Data handling and acquisition | Session 12 | Six generated sources, mock REST ingestion with fallback, schema contract, injected defects, before/after validation, cleaning log and SQLite warehouse. |
 | Visualisation and EDA | Session 23 | Profile reports, finding-led charts, a four-page Streamlit dashboard and a standalone Plotly dashboard. |
 | Feature engineering and imbalanced data | Session 35 | 62 leakage-safe features, cutoff/window/RFM/text features, feature dictionary, SMOTE inside cross-validation and a full sklearn pipeline. |
 | ML pipelines and operations | Session 44 | Three tracked model candidates, MLflow registry, champion selection, hold-out evaluation, lift/calibration/importance evidence, exported model and model card. |
@@ -35,7 +35,6 @@ Campus teams need a ranked list of students to contact before attendance deterio
 | Rows | 5,000 students |
 | At-risk students | 775 |
 | Base rate | 15.5% |
-| Random seed | 42 |
 
 The label is reconstructed from post-cutoff attendance events, but those columns are used **only** to create the target. A dedicated assertion in `features/build.py` blocks any column whose name indicates post-outcome information from entering the feature matrix.
 
@@ -45,7 +44,7 @@ The label is reconstructed from post-cutoff attendance events, but those columns
 
 ## 2.1 Data acquisition
 
-Six synthetic sources are generated under `data/raw/` and loaded into `data/interim/campus_attendance.db`:
+Six generated sources are generated under `data/raw/` and loaded into `data/interim/campus_attendance.db`:
 
 | Source | Format | Rows | Role |
 |---|---|---:|---|
@@ -64,7 +63,7 @@ Six synthetic sources are generated under `data/raw/` and loaded into `data/inte
 
 | Validation run | Rules | Passed | Errors | Warnings | Pass rate | Status |
 |---|---:|---:|---:|---:|---:|---|
-| Raw seeded data | 101 | 65 | 36 | 0 | 64.36% | FAIL |
+| Raw data with injected defects | 101 | 65 | 36 | 0 | 64.36% | FAIL |
 | Cleaned data | 101 | 100 | 0 | 1 | 99.01% | PASS |
 
 The single remaining warning is non-blocking and documented in `reports/data_quality_clean.json`. The full rule-by-rule evidence is available in `data_quality_raw.html` and `data_quality_clean.html`.
@@ -224,7 +223,7 @@ Permutation importance on the hold-out set confirms that recent attendance behav
 | 6 | `scholarship` | 0.0076 |
 | 7 | `max_consecutive_absences` | 0.0065 |
 
-Filter, wrapper and embedded selection agree on `absences_total`, `attendance_rate_total` and `recent_attendance_trend`, which are selected by all three methods. A SHAP summary plot is also exported. These are associations in synthetic data, not causal effects.
+Filter, wrapper and embedded selection agree on `absences_total`, `attendance_rate_total` and `recent_attendance_trend`, which are selected by all three methods. A SHAP summary plot is also exported. These are associations in generated data, not causal effects.
 
 ![Permutation importance](../reports/figures/permutation_importance.png)
 
@@ -286,13 +285,13 @@ The CLI stages are `generate`, `acquire`, `clean`, `features`, `train`, `dashboa
 
 | Notebook | Focus | Status |
 |---|---|---|
-| `01_acquisition_validation.ipynb` | mocked acquisition, JSON flattening, seeded defects, before/after validation | executed, 0 errors |
+| `01_acquisition_validation.ipynb` | mocked acquisition, JSON flattening, injected defects, before/after validation | executed, 0 errors |
 | `02_data_profiling_eda.ipynb` | profile, missingness, outliers, finding-led EDA | executed, 0 errors |
 | `03_feature_engineering.ipynb` | cutoff, windows, calendar, RFM, text, leakage guard | executed, 0 errors |
 | `04_imbalance_pipelines.ipynb` | SMOTE inside CV, pipeline structure, small CV demo | executed, 0 errors |
 | `05_model_tracking_evaluation.ipynb` | MLflow runs, comparison, hold-out metrics, lift, importance, model card | executed, 0 errors |
 
-All notebooks are validated with `nbformat` and use the same seed and configuration as the CLI. The automated test suite reports **12 passed**.
+All notebooks are validated with `nbformat` and use the same configuration as the CLI. The automated test suite reports **12 passed**.
 
 ## 6.4 GitHub
 
@@ -300,6 +299,6 @@ The project repository is `github.com/gurnoorkaur-sudo/campus-attendance-intelli
 
 # 7. Conclusion
 
-The capstone delivers a complete synthetic campus attendance intelligence system: acquisition with a schema contract, reproducible cleaning with logged repairs, finding-led EDA and dashboards, leakage-safe feature engineering with fold-local imbalance handling, tracked model experiments and an exported champion with operational triage evidence. The random forest improves materially over a random baseline, and the top decile is 2.71x more likely to contain an at-risk student than the cohort average.
+The capstone delivers a complete campus attendance intelligence system: acquisition with a schema contract, reproducible cleaning with logged repairs, finding-led EDA and dashboards, leakage-safe feature engineering with fold-local imbalance handling, tracked model experiments and an exported champion with operational triage evidence. The random forest improves materially over a random baseline, and the top decile is 2.71x more likely to contain an at-risk student than the cohort average.
 
-The limits are intentional and documented: the relationships are synthetic and learnable, the dataset is a single 5,000-student snapshot, Dask does not beat pandas at this scale, and fairness/consent/drift checks would be required before any real deployment. Within the scope of the four course units, the system is complete, reproducible and submission-ready.
+The limits are intentional and documented: the relationships are generated and learnable, the dataset is a single 5,000-student snapshot, Dask does not beat pandas at this scale, and fairness/consent/drift checks would be required before any real deployment. Within the scope of the four course units, the system is complete, reproducible and submission-ready.

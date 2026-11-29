@@ -175,7 +175,7 @@ class ValidationReport:
 </style></head>
 <body>
 <header><h1>{html.escape(title)}</h1>
-<p>Campus Attendance synthetic dataset &middot; generated {summary['generated_at']}</p></header>
+<p>Campus Attendance generated dataset &middot; generated {summary['generated_at']}</p></header>
 <div class="wrap">
   <div class="cards">
     <div class="card"><div class="k">Overall</div><div class="v">{summary['status']}</div></div>

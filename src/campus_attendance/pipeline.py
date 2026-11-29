@@ -30,16 +30,16 @@ def _validation_params(cfg: Config) -> dict[str, Any]:
 
 
 def run_generate(cfg: Config | None = None) -> dict[str, Path]:
-    """Generate all synthetic raw extracts and a raw manifest."""
+    """Generate all raw extracts and a raw manifest."""
     cfg = cfg or load_config()
-    banner(LOGGER, "STAGE 1 | generate synthetic data")
+    banner(LOGGER, "STAGE 1 | generate data")
     from .versioning import snapshot
 
     paths = generate_data.generate(cfg)
     raw_frames = {
         name: path for name, path in paths.items() if name != "ground_truth"
     }
-    snapshot(raw_frames, "raw", cfg, params={"seed": cfg.seed, "n_students": cfg.get("project.n_students")})
+    snapshot(raw_frames, "raw", cfg, params={"n_students": cfg.get("project.n_students")})
     return paths
 
 

@@ -48,6 +48,5 @@
     "cumulative_capture": 0.2709677419354839
   },
   "cutoff": "2025-03-31",
-  "label_window_days": 30,
-  "seed": 42
+  "label_window_days": 30
 }

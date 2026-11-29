@@ -1,4 +1,4 @@
-"""Deterministic synthetic campus data generator.
+"""Deterministic campus data generator.
 
 Everything in this project comes from this file. A latent engagement score drives
 attendance, LMS activity, marks and support friction, while a separate pre-cutoff
@@ -135,7 +135,7 @@ def generate(
     horizon = cutoff + pd.Timedelta(days=int(cfg.get("project.label_window_days", 30)))
     threshold = float(cfg.get("project.attendance_threshold", 0.75))
 
-    LOGGER.info("generating %d synthetic students (seed=%d)", n, cfg.seed)
+    LOGGER.info("generating %d student records", n)
 
     # ---------------------------------------------------------------- students
     enrollment_days = rng.integers(0, max(1, (cutoff - pd.Timedelta(days=35) - launch).days), size=n)
@@ -414,5 +414,5 @@ def generate(
         "raw extracts written: %d students, %d events, %d sessions, %d notes, %d exams",
         len(students), len(attendance), len(session_rows), len(notes), len(marks),
     )
-    LOGGER.info("synthetic at-risk base rate: %.2f%% (threshold %.2f)", 100 * rate, threshold)
+    LOGGER.info("at-risk base rate: %.2f%% (threshold %.2f)", 100 * rate, threshold)
     return paths

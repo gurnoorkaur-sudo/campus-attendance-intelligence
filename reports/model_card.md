@@ -7,7 +7,7 @@ TF-IDF over advising notes, SMOTE, estimator).
 window; not a disciplinary or admissions decision.
 
 ## Data and label
-Synthetic data from `generate_data.py` (seed 42); cutoff 2025-03-31.
+Generated data from `generate_data.py`; cutoff 2025-03-31.
 `at_risk=1` when pre-cutoff behaviour is followed by attendance below
 75% over the next
 30 days. Post-outcome fields listed in
@@ -27,6 +27,6 @@ Top risk decile at-risk rate: **42.0%** (2.7x base rate),
 capturing 27.1% of at-risk students.
 
 ## Limitations
-Synthetic relationships are deliberately learnable; a real deployment needs drift
+Generated relationships are deliberately learnable; a real deployment needs drift
 monitoring, consent management and a fairness audit beyond the programme slice
 reported in notebook 04. Scores are batch estimates, not causal explanations.

@@ -1,8 +1,8 @@
 # Campus Attendance Intelligence
 
-End-to-end synthetic early-warning system that predicts which students are likely to fall below **75% attendance in the next 30 days**.
+End-to-end early-warning system that predicts which students are likely to fall below **75% attendance in the next 30 days**.
 
-> **All data is 100% synthetic and generated locally from seed 42.** No real student, institution, attendance record, mark, advising note or LMS event is used. The mock REST API serves generated records only.
+> **All records are generated locally for demonstration purposes.** No real student, institution, attendance record, mark, advising note or LMS event is used. The mock REST API serves generated records only.
 
 **Repository:** <https://github.com/gurnoorkaur-sudo/campus-attendance-intelligence>  
 **Capstone report:** [DOCX](docs/Campus_Attendance_Capstone_Report.docx) · [PDF](docs/Campus_Attendance_Capstone_Report.pdf) · [source](docs/capstone_report.md)
@@ -21,7 +21,6 @@ Campus advisors need a weekly ranked list of students to contact before attendan
 | Students | 5,000 |
 | At-risk base rate | 15.5% |
 | Primary metric | PR-AUC |
-| Random seed | 42 |
 
 ---
 
@@ -67,7 +66,7 @@ Endpoint: `GET /api/v1/attendance` · Health check: `GET /health`.
 ## 3. Architecture
 
 ```text
-Synthetic generators (seed 42)
+Data generators
         |
         +-- CSV / nested JSON --> mock REST API (with local fallback)
                                   |
@@ -99,7 +98,7 @@ Synthetic generators (seed 42)
 
 | Module | Responsibility |
 |---|---|
-| `generate_data.py` | Reproducible synthetic records and seeded defects |
+| `generate_data.py` | Reproducible generated records and injected defects |
 | `api_server.py` | FastAPI mock attendance endpoint |
 | `acquire.py` | REST ingestion, JSON fallback and source logging |
 | `validate.py` | Schema contract checks and HTML/JSON reports |
@@ -121,7 +120,7 @@ Synthetic generators (seed 42)
 
 | Stage | Passed | Status |
 |---|---:|---|
-| Raw seeded data | 65 / 101 | FAIL (36 errors injected) |
+| Raw data with injected defects | 65 / 101 | FAIL (36 errors injected) |
 | Cleaned data | 100 / 101 | PASS (1 non-blocking warning) |
 
 ### Model comparison (5-fold CV)
@@ -195,7 +194,7 @@ All notebooks are executed and contain saved outputs.
 
 | Notebook | Unit | Focus |
 |---|---|---|
-| [01_acquisition_validation.ipynb](notebooks/01_acquisition_validation.ipynb) | 1 | Mock REST ingestion, JSON flattening, seeded defects, before/after validation |
+| [01_acquisition_validation.ipynb](notebooks/01_acquisition_validation.ipynb) | 1 | Mock REST ingestion, JSON flattening, injected defects, before/after validation |
 | [02_data_profiling_eda.ipynb](notebooks/02_data_profiling_eda.ipynb) | 2 | Profile, missingness, outliers, finding-led EDA |
 | [03_feature_engineering.ipynb](notebooks/03_feature_engineering.ipynb) | 3 | Cutoff, windows, calendar/RFM/text features, leakage guard |
 | [04_imbalance_pipelines.ipynb](notebooks/04_imbalance_pipelines.ipynb) | 3 | SMOTE inside CV, pipeline structure, small CV demo |
@@ -252,7 +251,7 @@ Current result: **12 passed**. The Dask deprecation warnings in the generators a
 
 ## 10. Limitations
 
-- Relationships are synthetic and deliberately learnable; results are not evidence of real campus behaviour.
+- Relationships are generated and deliberately learnable; results are not evidence of real campus behaviour.
 - The snapshot is a single cutoff and one outcome window; drift and seasonality are outside scope.
 - Dask is demonstrated for API/partition readiness, not for speed at 5,000 rows.
 - Scores are batch triage aids, not causal explanations or automated decisions.

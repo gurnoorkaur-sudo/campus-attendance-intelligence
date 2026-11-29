@@ -1,0 +1,6 @@
+*.docx binary
+*.pdf binary
+*.png binary
+*.joblib binary
+*.parquet binary
+*.db binary

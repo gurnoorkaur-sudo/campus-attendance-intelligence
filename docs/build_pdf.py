@@ -120,7 +120,6 @@ def _cover(story: list) -> None:
         "Student": "user Kindo",
         "Project": "Campus attendance intelligence",
         "Repository": "github.com/gurnoorkaur-sudo/campus-attendance-intelligence",
-        "Data": "100% synthetic (seed 42)",
         "Date": "November 2026",
     }
     for _ in range(3):
@@ -138,7 +137,7 @@ def _cover(story: list) -> None:
     story.append(table)
     story.append(Spacer(1, 0.7 * cm))
     story.append(Paragraph(
-        "All datasets in this project are synthetic and generated from a fixed seed. "
+        "All datasets in this project are generated locally for demonstration purposes. "
         "No real student, institution or attendance records are used.", COVER_NOTE))
     story.append(PageBreak())
 

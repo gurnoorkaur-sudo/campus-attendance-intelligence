@@ -1,4 +1,4 @@
-"""Local mock REST API serving the synthetic nested LMS payload.
+"""Local mock REST API serving the generated nested LMS payload.
 
 Run with::
 
@@ -20,7 +20,7 @@ from .config import PROJECT_ROOT, load_config
 
 app = FastAPI(
     title="Campus Attendance Mock API",
-    description="Synthetic, paginated nested LMS session records for the AML001 capstone.",
+    description="Generated, paginated nested LMS session records for the AML001 capstone.",
     version="1.0.0",
 )
 
@@ -36,7 +36,7 @@ def _records() -> list[dict[str, Any]]:
 
 @app.get("/health")
 def health() -> dict[str, str]:
-    return {"status": "ok", "source": "synthetic", "project": "campus-attendance-intelligence"}
+    return {"status": "ok", "source": "generated", "project": "campus-attendance-intelligence"}
 
 
 @app.get(_cfg.get("api.attendance_endpoint", "/api/v1/attendance"))

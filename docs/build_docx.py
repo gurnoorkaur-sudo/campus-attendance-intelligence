@@ -159,7 +159,7 @@ def _cover(document: Document, title: str, subtitle: str, meta: dict[str, str]) 
     note = document.add_paragraph()
     note.alignment = WD_ALIGN_PARAGRAPH.CENTER
     run = note.add_run(
-        "All datasets in this project are synthetic and generated from a fixed seed. "
+        "All datasets in this project are generated locally for demonstration purposes. "
         "No real student, institution or attendance records are used."
     )
     run.italic = True
@@ -233,7 +233,6 @@ def convert(source: Path = SOURCE, target: Path = TARGET) -> Path:
         "Student": "user Kindo",
         "Project": "Campus attendance intelligence",
         "Repository": "github.com/gurnoorkaur-sudo/campus-attendance-intelligence",
-        "Data": "100% synthetic (seed 42)",
         "Date": "November 2026",
     }
 

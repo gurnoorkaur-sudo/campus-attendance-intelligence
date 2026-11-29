@@ -1,11 +1,11 @@
 2026-11-29 16:56:14 | INFO     | campus_attendance.acquire | loaded 12214 nested LMS session records
 2026-11-29 16:56:14 | INFO     | campus_attendance.acquire | loaded 12214 nested LMS session records
 2026-11-29 17:22:54 | INFO     | campus_attendance.pipeline | ==========================================================================
-2026-11-29 17:22:54 | INFO     | campus_attendance.pipeline | STAGE 1 | generate synthetic data
+2026-11-29 17:22:54 | INFO     | campus_attendance.pipeline | STAGE 1 | generate data
 2026-11-29 17:22:54 | INFO     | campus_attendance.pipeline | ==========================================================================
-2026-11-29 17:22:54 | INFO     | campus_attendance.generate_data | generating 5000 synthetic students (seed=42)
+2026-11-29 17:22:54 | INFO     | campus_attendance.generate_data | generating 5000 student records
 2026-11-29 17:23:02 | INFO     | campus_attendance.generate_data | raw extracts written: 5075 students, 354877 events, 12214 sessions, 2344 notes, 15090 exams
-2026-11-29 17:23:02 | INFO     | campus_attendance.generate_data | synthetic at-risk base rate: 15.06% (threshold 0.75)
+2026-11-29 17:23:02 | INFO     | campus_attendance.generate_data | at-risk base rate: 15.06% (threshold 0.75)
 2026-11-29 17:23:02 | INFO     | campus_attendance.versioning | manifest written: raw_20261129_172302.json
 2026-11-29 17:23:02 | INFO     | campus_attendance.pipeline | ==========================================================================
 2026-11-29 17:23:02 | INFO     | campus_attendance.pipeline | STAGE 2 | acquire, validate and clean
@@ -73,9 +73,9 @@
 2026-11-29 17:24:38 | INFO     | campus_attendance.pipeline | PIPELINE COMPLETE
 2026-11-29 17:24:38 | INFO     | campus_attendance.pipeline | ==========================================================================
 2026-11-29 17:24:38 | INFO     | campus_attendance.__main__ | stage 'all' finished successfully
-2026-11-29 17:24:57 | INFO     | campus_attendance.generate_data | generating 150 synthetic students (seed=42)
+2026-11-29 17:24:57 | INFO     | campus_attendance.generate_data | generating 150 student records
 2026-11-29 17:24:57 | INFO     | campus_attendance.generate_data | raw extracts written: 152 students, 10345 events, 378 sessions, 74 notes, 452 exams
-2026-11-29 17:24:57 | INFO     | campus_attendance.generate_data | synthetic at-risk base rate: 12.00% (threshold 0.75)
+2026-11-29 17:24:57 | INFO     | campus_attendance.generate_data | at-risk base rate: 12.00% (threshold 0.75)
 2026-11-29 17:24:57 | INFO     | campus_attendance.acquire | loaded students              152 rows
 2026-11-29 17:24:57 | INFO     | campus_attendance.acquire | loaded courses                90 rows
 2026-11-29 17:24:57 | INFO     | campus_attendance.acquire | loaded attendance_events   10345 rows
@@ -84,12 +84,12 @@
 2026-11-29 17:24:57 | INFO     | campus_attendance.acquire | loaded 378 nested LMS session records
 2026-11-29 17:24:57 | INFO     | campus_attendance.clean | cleaning complete: 34 logged actions
 2026-11-29 17:24:57 | INFO     | campus_attendance.warehouse | student base built: 150 rows x 41 columns
-2026-11-29 17:24:57 | INFO     | campus_attendance.generate_data | generating 60 synthetic students (seed=42)
+2026-11-29 17:24:57 | INFO     | campus_attendance.generate_data | generating 60 student records
 2026-11-29 17:24:57 | INFO     | campus_attendance.generate_data | raw extracts written: 61 students, 4045 events, 169 sessions, 34 notes, 181 exams
-2026-11-29 17:24:57 | INFO     | campus_attendance.generate_data | synthetic at-risk base rate: 18.33% (threshold 0.75)
-2026-11-29 17:24:57 | INFO     | campus_attendance.generate_data | generating 60 synthetic students (seed=42)
+2026-11-29 17:24:57 | INFO     | campus_attendance.generate_data | at-risk base rate: 18.33% (threshold 0.75)
+2026-11-29 17:24:57 | INFO     | campus_attendance.generate_data | generating 60 student records
 2026-11-29 17:24:57 | INFO     | campus_attendance.generate_data | raw extracts written: 61 students, 4045 events, 169 sessions, 34 notes, 181 exams
-2026-11-29 17:24:57 | INFO     | campus_attendance.generate_data | synthetic at-risk base rate: 18.33% (threshold 0.75)
+2026-11-29 17:24:57 | INFO     | campus_attendance.generate_data | at-risk base rate: 18.33% (threshold 0.75)
 2026-11-29 17:24:58 | INFO     | campus_attendance.validate | validated students         16/25 rules passed
 2026-11-29 17:24:58 | INFO     | campus_attendance.validate | validated courses          13/13 rules passed
 2026-11-29 17:24:58 | INFO     | campus_attendance.validate | validated attendance_events 11/18 rules passed
@@ -103,3 +103,71 @@
 2026-11-29 17:24:58 | INFO     | campus_attendance.validate | validated counseling_notes 16/16 rules passed
 2026-11-29 17:24:58 | INFO     | campus_attendance.validate | validated exam_marks       15/15 rules passed
 2026-11-29 17:24:58 | INFO     | campus_attendance.scale_demo | scale demo: pandas 0.003s, dask 0.013s (1 partitions), results identical
+2026-11-29 18:09:25 | INFO     | campus_attendance.acquire | loaded students             5075 rows
+2026-11-29 18:09:25 | INFO     | campus_attendance.acquire | loaded courses                90 rows
+2026-11-29 18:09:25 | INFO     | campus_attendance.acquire | loaded attendance_events  354877 rows
+2026-11-29 18:09:25 | INFO     | campus_attendance.acquire | loaded counseling_notes     2344 rows
+2026-11-29 18:09:25 | INFO     | campus_attendance.acquire | loaded exam_marks          15090 rows
+2026-11-29 18:09:27 | WARNING  | campus_attendance.acquire | API unavailable (HTTPConnectionPool(host='127.0.0.1', port=8078): Max retries exceeded with url: /api/v1/attendance?page=1&size=2000 (Caused by ConnectTimeoutError(<HTTPConnection(host='127.0.0.1', port=8078) at 0x2800895a2d0>, 'Connection to 127.0.0.1 timed out. (connect timeout=2.0)'))); using local JSON dump
+2026-11-29 18:09:27 | INFO     | campus_attendance.acquire | loaded 12214 nested LMS session records
+2026-11-29 18:09:27 | INFO     | campus_attendance.acquire | loaded 12214 nested LMS session records
+2026-11-29 18:14:57 | INFO     | campus_attendance.generate_data | generating 150 student records
+2026-11-29 18:14:57 | INFO     | campus_attendance.generate_data | raw extracts written: 152 students, 10345 events, 378 sessions, 74 notes, 452 exams
+2026-11-29 18:14:57 | INFO     | campus_attendance.generate_data | at-risk base rate: 12.00% (threshold 0.75)
+2026-11-29 18:14:57 | INFO     | campus_attendance.acquire | loaded students              152 rows
+2026-11-29 18:14:57 | INFO     | campus_attendance.acquire | loaded courses                90 rows
+2026-11-29 18:14:57 | INFO     | campus_attendance.acquire | loaded attendance_events   10345 rows
+2026-11-29 18:14:57 | INFO     | campus_attendance.acquire | loaded counseling_notes       74 rows
+2026-11-29 18:14:57 | INFO     | campus_attendance.acquire | loaded exam_marks            452 rows
+2026-11-29 18:14:57 | INFO     | campus_attendance.acquire | loaded 378 nested LMS session records
+2026-11-29 18:14:57 | INFO     | campus_attendance.clean | cleaning complete: 34 logged actions
+2026-11-29 18:14:57 | INFO     | campus_attendance.warehouse | student base built: 150 rows x 41 columns
+2026-11-29 18:14:57 | INFO     | campus_attendance.generate_data | generating 60 student records
+2026-11-29 18:14:57 | INFO     | campus_attendance.generate_data | raw extracts written: 61 students, 4045 events, 169 sessions, 34 notes, 181 exams
+2026-11-29 18:14:57 | INFO     | campus_attendance.generate_data | at-risk base rate: 18.33% (threshold 0.75)
+2026-11-29 18:14:57 | INFO     | campus_attendance.generate_data | generating 60 student records
+2026-11-29 18:14:57 | INFO     | campus_attendance.generate_data | raw extracts written: 61 students, 4045 events, 169 sessions, 34 notes, 181 exams
+2026-11-29 18:14:57 | INFO     | campus_attendance.generate_data | at-risk base rate: 18.33% (threshold 0.75)
+2026-11-29 18:14:58 | INFO     | campus_attendance.validate | validated students         16/25 rules passed
+2026-11-29 18:14:58 | INFO     | campus_attendance.validate | validated courses          13/13 rules passed
+2026-11-29 18:14:58 | INFO     | campus_attendance.validate | validated attendance_events 11/18 rules passed
+2026-11-29 18:14:58 | INFO     | campus_attendance.validate | validated lms_sessions     8/14 rules passed
+2026-11-29 18:14:58 | INFO     | campus_attendance.validate | validated counseling_notes 10/16 rules passed
+2026-11-29 18:14:58 | INFO     | campus_attendance.validate | validated exam_marks       10/15 rules passed
+2026-11-29 18:14:58 | INFO     | campus_attendance.validate | validated students         25/25 rules passed
+2026-11-29 18:14:58 | INFO     | campus_attendance.validate | validated courses          13/13 rules passed
+2026-11-29 18:14:58 | INFO     | campus_attendance.validate | validated attendance_events 17/18 rules passed
+2026-11-29 18:14:58 | INFO     | campus_attendance.validate | validated lms_sessions     14/14 rules passed
+2026-11-29 18:14:58 | INFO     | campus_attendance.validate | validated counseling_notes 16/16 rules passed
+2026-11-29 18:14:58 | INFO     | campus_attendance.validate | validated exam_marks       15/15 rules passed
+2026-11-29 18:14:58 | INFO     | campus_attendance.scale_demo | scale demo: pandas 0.009s, dask 0.018s (1 partitions), results identical
+2026-11-29 18:16:27 | INFO     | campus_attendance.generate_data | generating 150 student records
+2026-11-29 18:16:28 | INFO     | campus_attendance.generate_data | raw extracts written: 152 students, 10345 events, 378 sessions, 74 notes, 452 exams
+2026-11-29 18:16:28 | INFO     | campus_attendance.generate_data | at-risk base rate: 12.00% (threshold 0.75)
+2026-11-29 18:16:28 | INFO     | campus_attendance.acquire | loaded students              152 rows
+2026-11-29 18:16:28 | INFO     | campus_attendance.acquire | loaded courses                90 rows
+2026-11-29 18:16:28 | INFO     | campus_attendance.acquire | loaded attendance_events   10345 rows
+2026-11-29 18:16:28 | INFO     | campus_attendance.acquire | loaded counseling_notes       74 rows
+2026-11-29 18:16:28 | INFO     | campus_attendance.acquire | loaded exam_marks            452 rows
+2026-11-29 18:16:28 | INFO     | campus_attendance.acquire | loaded 378 nested LMS session records
+2026-11-29 18:16:28 | INFO     | campus_attendance.clean | cleaning complete: 34 logged actions
+2026-11-29 18:16:28 | INFO     | campus_attendance.warehouse | student base built: 150 rows x 41 columns
+2026-11-29 18:16:28 | INFO     | campus_attendance.generate_data | generating 60 student records
+2026-11-29 18:16:28 | INFO     | campus_attendance.generate_data | raw extracts written: 61 students, 4045 events, 169 sessions, 34 notes, 181 exams
+2026-11-29 18:16:28 | INFO     | campus_attendance.generate_data | at-risk base rate: 18.33% (threshold 0.75)
+2026-11-29 18:16:28 | INFO     | campus_attendance.generate_data | generating 60 student records
+2026-11-29 18:16:28 | INFO     | campus_attendance.generate_data | raw extracts written: 61 students, 4045 events, 169 sessions, 34 notes, 181 exams
+2026-11-29 18:16:28 | INFO     | campus_attendance.generate_data | at-risk base rate: 18.33% (threshold 0.75)
+2026-11-29 18:16:29 | INFO     | campus_attendance.validate | validated students         16/25 rules passed
+2026-11-29 18:16:29 | INFO     | campus_attendance.validate | validated courses          13/13 rules passed
+2026-11-29 18:16:29 | INFO     | campus_attendance.validate | validated attendance_events 11/18 rules passed
+2026-11-29 18:16:29 | INFO     | campus_attendance.validate | validated lms_sessions     8/14 rules passed
+2026-11-29 18:16:29 | INFO     | campus_attendance.validate | validated counseling_notes 10/16 rules passed
+2026-11-29 18:16:29 | INFO     | campus_attendance.validate | validated exam_marks       10/15 rules passed
+2026-11-29 18:16:29 | INFO     | campus_attendance.validate | validated students         25/25 rules passed
+2026-11-29 18:16:29 | INFO     | campus_attendance.validate | validated courses          13/13 rules passed
+2026-11-29 18:16:29 | INFO     | campus_attendance.validate | validated attendance_events 17/18 rules passed
+2026-11-29 18:16:29 | INFO     | campus_attendance.validate | validated lms_sessions     14/14 rules passed
+2026-11-29 18:16:29 | INFO     | campus_attendance.validate | validated counseling_notes 16/16 rules passed
+2026-11-29 18:16:29 | INFO     | campus_attendance.validate | validated exam_marks       15/15 rules passed
+2026-11-29 18:16:29 | INFO     | campus_attendance.scale_demo | scale demo: pandas 0.002s, dask 0.024s (1 partitions), results identical

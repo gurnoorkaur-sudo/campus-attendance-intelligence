@@ -40,7 +40,7 @@ TF-IDF over advising notes, SMOTE, estimator).
 window; not a disciplinary or admissions decision.
 
 ## Data and label
-Synthetic data from `generate_data.py` (seed {cfg.seed}); cutoff {cfg.cutoff_date}.
+Generated data from `generate_data.py`; cutoff {cfg.cutoff_date}.
 `{cfg.target}=1` when pre-cutoff behaviour is followed by attendance below
 {float(cfg.get('project.attendance_threshold', 0.75)):.0%} over the next
 {int(cfg.get('project.label_window_days', 30))} days. Post-outcome fields listed in
@@ -60,7 +60,7 @@ Top risk decile at-risk rate: **{top['at_risk_rate']:.1%}** ({top['lift']:.1f}x 
 capturing {top['cumulative_capture']:.1%} of at-risk students.
 
 ## Limitations
-Synthetic relationships are deliberately learnable; a real deployment needs drift
+Generated relationships are deliberately learnable; a real deployment needs drift
 monitoring, consent management and a fairness audit beyond the programme slice
 reported in notebook 04. Scores are batch estimates, not causal explanations.
 """
@@ -124,7 +124,6 @@ def train_and_evaluate(frame: pd.DataFrame, cfg: Config | None = None) -> dict[s
             mlflow.log_params(
                 {
                     "model": name,
-                    "seed": cfg.seed,
                     "cutoff": cfg.cutoff_date,
                     "label_window_days": cfg.get("project.label_window_days"),
                     "attendance_threshold": cfg.get("project.attendance_threshold"),
@@ -191,7 +190,6 @@ def train_and_evaluate(frame: pd.DataFrame, cfg: Config | None = None) -> dict[s
         "top_decile": lift.iloc[0].to_dict(),
         "cutoff": cfg.cutoff_date,
         "label_window_days": cfg.get("project.label_window_days"),
-        "seed": cfg.seed,
     }
     model_path, metadata_path = save_pipeline(best_pipeline, metadata, cfg)
     (cfg.path("reports", create=True) / "model_card.md").write_text(
