@@ -117,7 +117,7 @@ def _footer(canvas, doc) -> None:
 def _cover(story: list) -> None:
     meta = {
         "Course": "AML001 - Data Handling, Visualization & Feature Engineering",
-        "Student": "user Kindo",
+        "Student": "Gurnoor Kaur",
         "Project": "Campus attendance intelligence",
         "Repository": "github.com/gurnoorkaur-sudo/campus-attendance-intelligence",
         "Date": "November 2026",
@@ -173,7 +173,7 @@ def convert(source: Path = SOURCE, target: Path = TARGET) -> Path:
     doc = SimpleDocTemplate(
         str(target), pagesize=A4,
         leftMargin=2 * cm, rightMargin=2 * cm, topMargin=2 * cm, bottomMargin=1.8 * cm,
-        title="Campus Attendance Capstone Report", author="user Kindo",
+        title="Campus Attendance Capstone Report", author="Gurnoor Kaur",
     )
     story: list = []
     _cover(story)

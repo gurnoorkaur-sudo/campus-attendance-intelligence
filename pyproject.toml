@@ -5,7 +5,7 @@ description = "Campus Attendance Intelligence - an end-to-end, AI-ready data eng
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
 license = { text = "MIT" }
-authors = [{ name = "user Kindo" }]
+authors = [{ name = "Gurnoor Kaur" }]
 
 dependencies = [
     "pandas>=2.2,<3",

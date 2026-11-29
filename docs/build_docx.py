@@ -230,13 +230,15 @@ def convert(source: Path = SOURCE, target: Path = TARGET) -> Path:
     subtitle = "Student Attendance-Risk Early Warning System"
     meta = {
         "Course": "AML001 - Data Handling, Visualization & Feature Engineering",
-        "Student": "user Kindo",
+        "Student": "Gurnoor Kaur",
         "Project": "Campus attendance intelligence",
         "Repository": "github.com/gurnoorkaur-sudo/campus-attendance-intelligence",
         "Date": "November 2026",
     }
 
     document = Document()
+    document.core_properties.author = "Gurnoor Kaur"
+    document.core_properties.title = title
     _style_document(document)
     _cover(document, title, subtitle, meta)
 
