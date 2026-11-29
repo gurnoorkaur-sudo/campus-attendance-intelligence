@@ -1,0 +1,63 @@
+feature,group,definition
+prior_gpa,numeric,"CGPA on entry, a proxy for prior academic performance."
+classes_total,numeric,Count of scheduled classes before the cutoff.
+classes_attended,numeric,numeric feature derived from pre-cutoff records.
+absences_total,numeric,numeric feature derived from pre-cutoff records.
+late_total,numeric,numeric feature derived from pre-cutoff records.
+classes_30d,numeric,numeric feature derived from pre-cutoff records.
+classes_60d,numeric,numeric feature derived from pre-cutoff records.
+classes_90d,numeric,numeric feature derived from pre-cutoff records.
+classes_180d,numeric,numeric feature derived from pre-cutoff records.
+attended_30d,numeric,numeric feature derived from pre-cutoff records.
+attended_prev_30d,numeric,numeric feature derived from pre-cutoff records.
+attended_90d_to_60d,numeric,numeric feature derived from pre-cutoff records.
+attended_180d_to_90d,numeric,numeric feature derived from pre-cutoff records.
+attendance_rate_total,numeric,numeric feature derived from pre-cutoff records.
+attendance_rate_30d,numeric,Share of scheduled classes attended in the last 30 days.
+attendance_rate_prev_30d,numeric,Attendance rate in the 30 days before the last 30-day window.
+attendance_rate_90d,numeric,numeric feature derived from pre-cutoff records.
+attendance_rate_180d,numeric,numeric feature derived from pre-cutoff records.
+recent_attendance_trend,numeric,Last-30-day rate minus previous-30-day rate.
+absence_rate_30d,numeric,numeric feature derived from pre-cutoff records.
+late_rate_total,numeric,numeric feature derived from pre-cutoff records.
+classes_per_month,numeric,numeric feature derived from pre-cutoff records.
+recency_days,numeric,Days since the last observed class attendance.
+lms_sessions_total,numeric,numeric feature derived from pre-cutoff records.
+avg_quiz_score,numeric,Mean LMS quiz score before cutoff.
+lms_sessions_per_month,numeric,numeric feature derived from pre-cutoff records.
+study_minutes_per_session,numeric,numeric feature derived from pre-cutoff records.
+days_since_last_lms,numeric,Days since the last LMS session.
+notes_total,numeric,numeric feature derived from pre-cutoff records.
+avg_sentiment,numeric,Mean sentiment of pre-cutoff advising notes.
+avg_resolution_hours,numeric,numeric feature derived from pre-cutoff records.
+notes_per_month,numeric,numeric feature derived from pre-cutoff records.
+days_since_last_note,numeric,numeric feature derived from pre-cutoff records.
+exams_total,numeric,numeric feature derived from pre-cutoff records.
+avg_marks,numeric,Mean internal exam marks before cutoff.
+min_marks,numeric,numeric feature derived from pre-cutoff records.
+marks_gap,numeric,numeric feature derived from pre-cutoff records.
+events_7d,numeric,numeric feature derived from pre-cutoff records.
+events_14d,numeric,numeric feature derived from pre-cutoff records.
+attendance_rate_7d,numeric,numeric feature derived from pre-cutoff records.
+max_consecutive_absences,numeric,Longest run of consecutive absences.
+weekend_class_share,numeric,numeric feature derived from pre-cutoff records.
+unique_courses,numeric,numeric feature derived from pre-cutoff records.
+tenure_days,numeric,numeric feature derived from pre-cutoff records.
+enrollment_date_month,numeric,numeric feature derived from pre-cutoff records.
+enrollment_date_quarter,numeric,numeric feature derived from pre-cutoff records.
+enrollment_date_weekday,numeric,numeric feature derived from pre-cutoff records.
+enrollment_date_month_sin,numeric,Sinusoidal encoding of enrollment month.
+enrollment_date_month_cos,numeric,numeric feature derived from pre-cutoff records.
+commute_km,skewed,"Distance from campus; heavy-tailed, log-transformed in the pipeline."
+study_minutes_total,skewed,skewed feature derived from pre-cutoff records.
+max_gap_days,skewed,Longest gap between distinct class dates before cutoff.
+avg_gap_days,skewed,skewed feature derived from pre-cutoff records.
+mean_entry_minute,skewed,skewed feature derived from pre-cutoff records.
+max_entry_minute,skewed,skewed feature derived from pre-cutoff records.
+hostel_resident,binary,binary feature derived from pre-cutoff records.
+scholarship,binary,binary feature derived from pre-cutoff records.
+enrollment_date_is_weekend,binary,binary feature derived from pre-cutoff records.
+program,categorical,Academic programme; one-hot encoded.
+guardian_education,categorical,Guardian education band; one-hot encoded.
+email_domain,categorical,Campus email domain; one-hot encoded.
+note_text,text,"Concatenated pre-cutoff advising notes, vectorised with TF-IDF."

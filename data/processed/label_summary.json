@@ -1,0 +1,7 @@
+{
+  "rows": 5000,
+  "at_risk": 775,
+  "base_rate": 0.155,
+  "cutoff": "2025-03-31",
+  "label_window_days": 30
+}
