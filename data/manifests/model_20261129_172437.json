@@ -24,7 +24,7 @@
   "datasets": {
     "champion": {
       "name": "champion",
-      "path": "C:\\Users\\user\\OneDrive\\Documents\\Default Project\\campus-attendance-intelligence\\models\\attendance_pipeline.joblib",
+      "path": "models/attendance_pipeline.joblib",
       "bytes": 16761847,
       "hash": "7dbf8dd5bf1b96512aa838208a7f9b48f66df76d269499bc8eb5788d5a40b05a",
       "source": "file"

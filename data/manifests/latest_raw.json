@@ -11,7 +11,7 @@
   "datasets": {
     "students": {
       "name": "students",
-      "path": "C:\\Users\\user\\OneDrive\\Documents\\Default Project\\campus-attendance-intelligence\\data\\raw\\students.csv",
+      "path": "data/raw/students.csv",
       "bytes": 675282,
       "hash": "aede5bb8b208397010867d9b50365d54f774ac6de96d2f2fcda913f51dcbd036",
       "source": "file",
@@ -36,7 +36,7 @@
     },
     "courses": {
       "name": "courses",
-      "path": "C:\\Users\\user\\OneDrive\\Documents\\Default Project\\campus-attendance-intelligence\\data\\raw\\courses.csv",
+      "path": "data/raw/courses.csv",
       "bytes": 6153,
       "hash": "b68f4c3abe512c01bcc8638c486733baf0247cfe7256d3dafd84f0b9806f8d9f",
       "source": "file",
@@ -51,7 +51,7 @@
     },
     "attendance_events": {
       "name": "attendance_events",
-      "path": "C:\\Users\\user\\OneDrive\\Documents\\Default Project\\campus-attendance-intelligence\\data\\raw\\attendance_events.csv",
+      "path": "data/raw/attendance_events.csv",
       "bytes": 24006844,
       "hash": "fdd564fa64b0daba74de2f3c66204fb3c7480d386913b5e708deaf0d7bbb2fd2",
       "source": "file",
@@ -67,14 +67,14 @@
     },
     "web_sessions": {
       "name": "web_sessions",
-      "path": "C:\\Users\\user\\OneDrive\\Documents\\Default Project\\campus-attendance-intelligence\\data\\raw\\web_sessions.json",
+      "path": "data/raw/web_sessions.json",
       "bytes": 6030685,
       "hash": "8f6b3366dbf9c79ba8991a918e27fd0fe76a8af69922b83e0175f37cccb0cadb",
       "source": "file"
     },
     "counseling_notes": {
       "name": "counseling_notes",
-      "path": "C:\\Users\\user\\OneDrive\\Documents\\Default Project\\campus-attendance-intelligence\\data\\raw\\counseling_notes.csv",
+      "path": "data/raw/counseling_notes.csv",
       "bytes": 248232,
       "hash": "d298bc9248e5fdd1049fc9d109124a788fb7e51a0b0a0cf90fc1b3a0cf35e9d2",
       "source": "file",
@@ -90,7 +90,7 @@
     },
     "exam_marks": {
       "name": "exam_marks",
-      "path": "C:\\Users\\user\\OneDrive\\Documents\\Default Project\\campus-attendance-intelligence\\data\\raw\\exam_marks.csv",
+      "path": "data/raw/exam_marks.csv",
       "bytes": 728289,
       "hash": "7d51274b67b75c79584390e9c8748139be3b77e27ac5ca29f165e2756d24f721",
       "source": "file",

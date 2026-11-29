@@ -19,7 +19,7 @@ from typing import Any
 import pandas as pd
 
 from . import __version__
-from .config import Config, load_config
+from .config import PROJECT_ROOT, Config, load_config
 from .logging_utils import get_logger
 
 LOGGER = get_logger(__name__)
@@ -72,9 +72,13 @@ def describe_dataset(name: str, dataset: pd.DataFrame | str | Path) -> dict[str,
         }
 
     path = Path(dataset)
+    try:
+        display_path = path.resolve().relative_to(PROJECT_ROOT).as_posix()
+    except ValueError:
+        display_path = path.name
     entry: dict[str, Any] = {
         "name": name,
-        "path": str(path),
+        "path": display_path,
         "bytes": path.stat().st_size if path.exists() else 0,
         "hash": sha256_file(path) if path.exists() else "missing",
         "source": "file",
