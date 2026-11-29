@@ -1,0 +1,35 @@
+table,rule,rows_affected,detail
+students,drop_exact_duplicates,39,identical student rows removed
+students,standardise_text,5036,names trimmed and title-cased
+students,repair_program_vocabulary,0,lowercase programmes normalised
+students,repair_email,195,malformed addresses rebuilt from student_id
+students,parse_mixed_dates,0,ISO / dd-mm-yyyy / dd Mon yyyy / yyyy/mm/dd ladder
+students,repair_commute_sentinel,58,58 values replaced by programme median
+students,repair_gpa_sentinel,61,61 values replaced by programme median
+students,coerce_binary_flags,5036,Y/N and true/false variants mapped to 0/1
+students,repair_guardian_vocabulary,103,unknown categories mapped to Unknown
+students,enforce_unique_student_id,36,duplicated keys created by source defects removed
+courses,standardise_text,90,course metadata trimmed and title-cased
+attendance_events,drop_exact_duplicates,1436,repeated event rows removed
+attendance_events,enforce_unique_event_id,1380,duplicated event keys removed
+attendance_events,drop_unattributed_events,1129,events without a student_id dropped
+attendance_events,parse_mixed_dates,0,unparseable class dates dropped
+attendance_events,repair_invalid_status,1450,non-contract 'Proxy' status mapped to Absent
+attendance_events,repair_entry_sentinel,5352,sentinel entry minutes set to missing
+attendance_events,repair_session_hours,2805,invalid durations replaced by 2 hours
+lms_sessions,drop_duplicate_session_ids,120,API duplicates removed
+lms_sessions,parse_mixed_dates,0,unparseable session timestamps dropped
+lms_sessions,repair_device_vocabulary,120,unknown device types normalised
+lms_sessions,repair_quiz_score,234,out-of-range scores replaced by median
+lms_sessions,repair_study_minutes,1,invalid durations replaced by median
+counseling_notes,drop_exact_duplicates,13,repeated advising notes removed
+counseling_notes,enforce_unique_note_id,10,duplicated note keys removed
+counseling_notes,parse_mixed_dates,0,unparseable note dates dropped
+counseling_notes,repair_category_vocabulary,0,unknown note categories normalised
+counseling_notes,repair_sentiment,61,out-of-range sentiment imputed and clipped
+counseling_notes,repair_resolution_hours,21,sentinel durations imputed by category
+counseling_notes,fill_missing_text,199,empty notes kept as empty strings for TF-IDF
+exam_marks,drop_exact_duplicates,73,repeated exam rows removed
+exam_marks,enforce_unique_exam_id,17,duplicated exam keys removed
+exam_marks,parse_mixed_dates,0,unparseable exam dates dropped
+exam_marks,repair_marks_sentinel,263,out-of-range marks imputed by course median

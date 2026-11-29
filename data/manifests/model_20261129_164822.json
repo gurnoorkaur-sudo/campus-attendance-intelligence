@@ -1,0 +1,33 @@
+{
+  "project": "Campus Attendance Intelligence",
+  "stage": "model",
+  "created_at": "2026-11-29T16:48:22",
+  "package_version": "1.0.0",
+  "git_commit": "unknown",
+  "python": "3.12.16",
+  "params": {
+    "champion": "random_forest",
+    "metrics": {
+      "roc_auc": 0.7894254628745944,
+      "pr_auc": 0.39856101794381865,
+      "precision": 0.37894736842105264,
+      "recall": 0.4645161290322581,
+      "f1": 0.41739130434782606,
+      "brier": 0.12392531973051547,
+      "threshold": 0.42,
+      "tp": 72,
+      "fp": 118,
+      "tn": 727,
+      "fn": 83
+    }
+  },
+  "datasets": {
+    "champion": {
+      "name": "champion",
+      "path": "C:\\Users\\user\\OneDrive\\Documents\\Default Project\\campus-attendance-intelligence\\models\\attendance_pipeline.joblib",
+      "bytes": 16761847,
+      "hash": "04c6c1de06e7d53bcd35bdf05ed2a3256bfd836fa5ff4fb0e63490529f8a8966",
+      "source": "file"
+    }
+  }
+}

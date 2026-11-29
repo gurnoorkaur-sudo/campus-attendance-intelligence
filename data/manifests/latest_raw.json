@@ -1,0 +1,108 @@
+{
+  "project": "Campus Attendance Intelligence",
+  "stage": "raw",
+  "created_at": "2026-11-29T17:23:02",
+  "package_version": "1.0.0",
+  "git_commit": "unknown",
+  "python": "3.12.16",
+  "params": {
+    "seed": 42,
+    "n_students": 5000
+  },
+  "datasets": {
+    "students": {
+      "name": "students",
+      "path": "C:\\Users\\user\\OneDrive\\Documents\\Default Project\\campus-attendance-intelligence\\data\\raw\\students.csv",
+      "bytes": 675282,
+      "hash": "aede5bb8b208397010867d9b50365d54f774ac6de96d2f2fcda913f51dcbd036",
+      "source": "file",
+      "column_names": [
+        "student_id",
+        "first_name",
+        "last_name",
+        "email",
+        "enrollment_date",
+        "program",
+        "year_of_study",
+        "hostel_resident",
+        "commute_km",
+        "prior_gpa",
+        "scholarship",
+        "guardian_education",
+        "final_attendance_rate",
+        "disciplinary_action",
+        "withdrawal_status",
+        "advisor_outcome"
+      ]
+    },
+    "courses": {
+      "name": "courses",
+      "path": "C:\\Users\\user\\OneDrive\\Documents\\Default Project\\campus-attendance-intelligence\\data\\raw\\courses.csv",
+      "bytes": 6153,
+      "hash": "b68f4c3abe512c01bcc8638c486733baf0247cfe7256d3dafd84f0b9806f8d9f",
+      "source": "file",
+      "column_names": [
+        "course_id",
+        "course_name",
+        "department",
+        "credits",
+        "instructor",
+        "schedule_days"
+      ]
+    },
+    "attendance_events": {
+      "name": "attendance_events",
+      "path": "C:\\Users\\user\\OneDrive\\Documents\\Default Project\\campus-attendance-intelligence\\data\\raw\\attendance_events.csv",
+      "bytes": 24006844,
+      "hash": "fdd564fa64b0daba74de2f3c66204fb3c7480d386913b5e708deaf0d7bbb2fd2",
+      "source": "file",
+      "column_names": [
+        "event_id",
+        "student_id",
+        "course_id",
+        "class_date",
+        "status",
+        "entry_minute",
+        "session_hours"
+      ]
+    },
+    "web_sessions": {
+      "name": "web_sessions",
+      "path": "C:\\Users\\user\\OneDrive\\Documents\\Default Project\\campus-attendance-intelligence\\data\\raw\\web_sessions.json",
+      "bytes": 6030685,
+      "hash": "8f6b3366dbf9c79ba8991a918e27fd0fe76a8af69922b83e0175f37cccb0cadb",
+      "source": "file"
+    },
+    "counseling_notes": {
+      "name": "counseling_notes",
+      "path": "C:\\Users\\user\\OneDrive\\Documents\\Default Project\\campus-attendance-intelligence\\data\\raw\\counseling_notes.csv",
+      "bytes": 248232,
+      "hash": "d298bc9248e5fdd1049fc9d109124a788fb7e51a0b0a0cf90fc1b3a0cf35e9d2",
+      "source": "file",
+      "column_names": [
+        "note_id",
+        "student_id",
+        "created_at",
+        "category",
+        "sentiment_score",
+        "resolution_hours",
+        "notes"
+      ]
+    },
+    "exam_marks": {
+      "name": "exam_marks",
+      "path": "C:\\Users\\user\\OneDrive\\Documents\\Default Project\\campus-attendance-intelligence\\data\\raw\\exam_marks.csv",
+      "bytes": 728289,
+      "hash": "7d51274b67b75c79584390e9c8748139be3b77e27ac5ca29f165e2756d24f721",
+      "source": "file",
+      "column_names": [
+        "exam_id",
+        "student_id",
+        "course_id",
+        "exam_date",
+        "marks",
+        "max_marks"
+      ]
+    }
+  }
+}

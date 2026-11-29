@@ -1,0 +1,204 @@
+{
+  "project": "Campus Attendance Intelligence",
+  "stage": "clean",
+  "created_at": "2026-11-29T16:43:53",
+  "package_version": "1.0.0",
+  "git_commit": "unknown",
+  "python": "3.12.16",
+  "params": {
+    "raw_validation": {
+      "generated_at": "2026-11-29T16:43:46",
+      "rules": 101,
+      "passed": 65,
+      "failed_errors": 36,
+      "failed_warnings": 0,
+      "pass_rate_pct": 64.36,
+      "status": "FAIL"
+    },
+    "clean_validation": {
+      "generated_at": "2026-11-29T16:43:47",
+      "rules": 101,
+      "passed": 100,
+      "failed_errors": 0,
+      "failed_warnings": 1,
+      "pass_rate_pct": 99.01,
+      "status": "PASS"
+    }
+  },
+  "datasets": {
+    "students": {
+      "name": "students",
+      "rows": 5000,
+      "columns": 16,
+      "hash": "2efec8069e45f3b790a22ddc1dfc7e5765f62de598e3b5eac32290424127cab6",
+      "column_names": [
+        "student_id",
+        "first_name",
+        "last_name",
+        "email",
+        "enrollment_date",
+        "program",
+        "year_of_study",
+        "hostel_resident",
+        "commute_km",
+        "prior_gpa",
+        "scholarship",
+        "guardian_education",
+        "final_attendance_rate",
+        "disciplinary_action",
+        "withdrawal_status",
+        "advisor_outcome"
+      ],
+      "dtypes": {
+        "student_id": "string",
+        "first_name": "string",
+        "last_name": "string",
+        "email": "string",
+        "enrollment_date": "datetime64[ns]",
+        "program": "string",
+        "year_of_study": "int64",
+        "hostel_resident": "int64",
+        "commute_km": "float64",
+        "prior_gpa": "float64",
+        "scholarship": "int64",
+        "guardian_education": "string",
+        "final_attendance_rate": "string",
+        "disciplinary_action": "string",
+        "withdrawal_status": "string",
+        "advisor_outcome": "string"
+      },
+      "missing_cells": 4613,
+      "source": "in-memory"
+    },
+    "courses": {
+      "name": "courses",
+      "rows": 90,
+      "columns": 6,
+      "hash": "93cb0fface31e0431f78ddbd220949a130c2532b5f061dac743286f05e3fbea1",
+      "column_names": [
+        "course_id",
+        "course_name",
+        "department",
+        "credits",
+        "instructor",
+        "schedule_days"
+      ],
+      "dtypes": {
+        "course_id": "string",
+        "course_name": "string",
+        "department": "string",
+        "credits": "int64",
+        "instructor": "string",
+        "schedule_days": "string"
+      },
+      "missing_cells": 0,
+      "source": "in-memory"
+    },
+    "attendance_events": {
+      "name": "attendance_events",
+      "rows": 350932,
+      "columns": 7,
+      "hash": "faa8431ed3072461cd078370239f475804a2b0be03038ceb96e62f15c99747ff",
+      "column_names": [
+        "event_id",
+        "student_id",
+        "course_id",
+        "class_date",
+        "status",
+        "entry_minute",
+        "session_hours"
+      ],
+      "dtypes": {
+        "event_id": "object",
+        "student_id": "string",
+        "course_id": "string",
+        "class_date": "datetime64[ns]",
+        "status": "string",
+        "entry_minute": "float64",
+        "session_hours": "int64"
+      },
+      "missing_cells": 80342,
+      "source": "in-memory"
+    },
+    "lms_sessions": {
+      "name": "lms_sessions",
+      "rows": 12094,
+      "columns": 9,
+      "hash": "a5aa01be3dcfe7ac56249040a40b74c83f0b996645bd595c580487c0060acb6c",
+      "column_names": [
+        "session_id",
+        "student_id",
+        "program_raw",
+        "device_type",
+        "browser",
+        "started_at",
+        "quiz_score",
+        "event_count",
+        "study_minutes"
+      ],
+      "dtypes": {
+        "session_id": "object",
+        "student_id": "string",
+        "program_raw": "string",
+        "device_type": "string",
+        "browser": "string",
+        "started_at": "datetime64[ns]",
+        "quiz_score": "float64",
+        "event_count": "int64",
+        "study_minutes": "float64"
+      },
+      "missing_cells": 0,
+      "source": "in-memory"
+    },
+    "counseling_notes": {
+      "name": "counseling_notes",
+      "rows": 2321,
+      "columns": 7,
+      "hash": "badb7b2cc490225701d170d76053290a5831fdc032bf72a65df764fbccf1d86a",
+      "column_names": [
+        "note_id",
+        "student_id",
+        "created_at",
+        "category",
+        "sentiment_score",
+        "resolution_hours",
+        "notes"
+      ],
+      "dtypes": {
+        "note_id": "string",
+        "student_id": "string",
+        "created_at": "datetime64[ns]",
+        "category": "string",
+        "sentiment_score": "float64",
+        "resolution_hours": "float64",
+        "notes": "string"
+      },
+      "missing_cells": 0,
+      "source": "in-memory"
+    },
+    "exam_marks": {
+      "name": "exam_marks",
+      "rows": 15000,
+      "columns": 6,
+      "hash": "cf8605dd92aff1cddc5bd52adbaf3dfb8738ef8478163e3a64c2202a7941bbb0",
+      "column_names": [
+        "exam_id",
+        "student_id",
+        "course_id",
+        "exam_date",
+        "marks",
+        "max_marks"
+      ],
+      "dtypes": {
+        "exam_id": "string",
+        "student_id": "string",
+        "course_id": "string",
+        "exam_date": "datetime64[ns]",
+        "marks": "float64",
+        "max_marks": "int64"
+      },
+      "missing_cells": 0,
+      "source": "in-memory"
+    }
+  }
+}

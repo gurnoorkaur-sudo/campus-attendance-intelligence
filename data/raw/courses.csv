@@ -1,0 +1,91 @@
+course_id,course_name,department,credits,instructor,schedule_days
+CSE-01,Computer Science Foundations 1,Computer Science,2,Faculty B01,Mon/Wed/Fri
+CSE-02,Computer Science Foundations 2,Computer Science,4,Faculty C02,Mon/Wed/Fri
+CSE-03,Computer Science Foundations 3,Computer Science,4,Faculty D03,Mon/Wed
+CSE-04,Computer Science Foundations 4,Computer Science,3,Faculty E04,Mon/Wed
+CSE-05,Computer Science Foundations 5,Computer Science,3,Faculty F05,Tue/Thu
+CSE-06,Computer Science Foundations 6,Computer Science,2,Faculty G06,Tue/Thu/Sat
+CSE-07,Computer Science Foundations 7,Computer Science,2,Faculty H07,Tue/Thu
+CSE-08,Computer Science Foundations 8,Computer Science,2,Faculty I08,Mon/Wed/Fri
+CSE-09,Computer Science Foundations 9,Computer Science,3,Faculty J09,Mon/Wed
+CSE-10,Computer Science Foundations 10,Computer Science,3,Faculty K10,Tue/Thu
+CSE-11,Computer Science Foundations 11,Computer Science,4,Faculty L11,Tue/Thu/Sat
+CSE-12,Computer Science Foundations 12,Computer Science,3,Faculty M12,Tue/Thu/Sat
+CSE-13,Computer Science Foundations 13,Computer Science,3,Faculty N13,Mon/Wed
+CSE-14,Computer Science Foundations 14,Computer Science,3,Faculty O14,Tue/Thu
+CSE-15,Computer Science Foundations 15,Computer Science,3,Faculty P15,Tue/Thu
+BBA-01,Business Foundations 1,Business,3,Faculty B01,Tue/Thu
+BBA-02,Business Foundations 2,Business,4,Faculty C02,Tue/Thu/Sat
+BBA-03,Business Foundations 3,Business,3,Faculty D03,Mon/Wed
+BBA-04,Business Foundations 4,Business,4,Faculty E04,Tue/Thu/Sat
+BBA-05,Business Foundations 5,Business,3,Faculty F05,Tue/Thu/Sat
+BBA-06,Business Foundations 6,Business,3,Faculty G06,Mon/Wed
+BBA-07,Business Foundations 7,Business,3,Faculty H07,Tue/Thu
+BBA-08,Business Foundations 8,Business,3,Faculty I08,Mon/Wed/Fri
+BBA-09,Business Foundations 9,Business,2,Faculty J09,Mon/Wed/Fri
+BBA-10,Business Foundations 10,Business,2,Faculty K10,Mon/Wed/Fri
+BBA-11,Business Foundations 11,Business,3,Faculty L11,Mon/Wed/Fri
+BBA-12,Business Foundations 12,Business,3,Faculty M12,Tue/Thu/Sat
+BBA-13,Business Foundations 13,Business,3,Faculty N13,Tue/Thu/Sat
+BBA-14,Business Foundations 14,Business,2,Faculty O14,Tue/Thu
+BBA-15,Business Foundations 15,Business,3,Faculty P15,Mon/Wed/Fri
+MEC-01,Mechanical Foundations 1,Mechanical,4,Faculty B01,Tue/Thu/Sat
+MEC-02,Mechanical Foundations 2,Mechanical,2,Faculty C02,Tue/Thu/Sat
+MEC-03,Mechanical Foundations 3,Mechanical,3,Faculty D03,Tue/Thu
+MEC-04,Mechanical Foundations 4,Mechanical,4,Faculty E04,Mon/Wed
+MEC-05,Mechanical Foundations 5,Mechanical,2,Faculty F05,Mon/Wed/Fri
+MEC-06,Mechanical Foundations 6,Mechanical,3,Faculty G06,Tue/Thu
+MEC-07,Mechanical Foundations 7,Mechanical,2,Faculty H07,Mon/Wed
+MEC-08,Mechanical Foundations 8,Mechanical,4,Faculty I08,Mon/Wed
+MEC-09,Mechanical Foundations 9,Mechanical,3,Faculty J09,Tue/Thu/Sat
+MEC-10,Mechanical Foundations 10,Mechanical,4,Faculty K10,Mon/Wed
+MEC-11,Mechanical Foundations 11,Mechanical,2,Faculty L11,Tue/Thu/Sat
+MEC-12,Mechanical Foundations 12,Mechanical,2,Faculty M12,Mon/Wed/Fri
+MEC-13,Mechanical Foundations 13,Mechanical,2,Faculty N13,Mon/Wed/Fri
+MEC-14,Mechanical Foundations 14,Mechanical,3,Faculty O14,Tue/Thu/Sat
+MEC-15,Mechanical Foundations 15,Mechanical,3,Faculty P15,Mon/Wed/Fri
+ECE-01,Electronics Foundations 1,Electronics,2,Faculty B01,Mon/Wed/Fri
+ECE-02,Electronics Foundations 2,Electronics,3,Faculty C02,Mon/Wed
+ECE-03,Electronics Foundations 3,Electronics,3,Faculty D03,Mon/Wed
+ECE-04,Electronics Foundations 4,Electronics,2,Faculty E04,Mon/Wed/Fri
+ECE-05,Electronics Foundations 5,Electronics,2,Faculty F05,Mon/Wed/Fri
+ECE-06,Electronics Foundations 6,Electronics,3,Faculty G06,Mon/Wed/Fri
+ECE-07,Electronics Foundations 7,Electronics,3,Faculty H07,Mon/Wed/Fri
+ECE-08,Electronics Foundations 8,Electronics,4,Faculty I08,Mon/Wed/Fri
+ECE-09,Electronics Foundations 9,Electronics,4,Faculty J09,Mon/Wed/Fri
+ECE-10,Electronics Foundations 10,Electronics,2,Faculty K10,Tue/Thu
+ECE-11,Electronics Foundations 11,Electronics,2,Faculty L11,Tue/Thu
+ECE-12,Electronics Foundations 12,Electronics,3,Faculty M12,Mon/Wed
+ECE-13,Electronics Foundations 13,Electronics,3,Faculty N13,Tue/Thu/Sat
+ECE-14,Electronics Foundations 14,Electronics,4,Faculty O14,Tue/Thu
+ECE-15,Electronics Foundations 15,Electronics,3,Faculty P15,Tue/Thu/Sat
+ART-01,Arts Foundations 1,Arts,4,Faculty B01,Tue/Thu
+ART-02,Arts Foundations 2,Arts,3,Faculty C02,Mon/Wed/Fri
+ART-03,Arts Foundations 3,Arts,4,Faculty D03,Tue/Thu/Sat
+ART-04,Arts Foundations 4,Arts,3,Faculty E04,Tue/Thu/Sat
+ART-05,Arts Foundations 5,Arts,4,Faculty F05,Tue/Thu/Sat
+ART-06,Arts Foundations 6,Arts,4,Faculty G06,Tue/Thu/Sat
+ART-07,Arts Foundations 7,Arts,4,Faculty H07,Mon/Wed
+ART-08,Arts Foundations 8,Arts,3,Faculty I08,Mon/Wed
+ART-09,Arts Foundations 9,Arts,4,Faculty J09,Tue/Thu
+ART-10,Arts Foundations 10,Arts,2,Faculty K10,Mon/Wed
+ART-11,Arts Foundations 11,Arts,2,Faculty L11,Tue/Thu/Sat
+ART-12,Arts Foundations 12,Arts,4,Faculty M12,Tue/Thu/Sat
+ART-13,Arts Foundations 13,Arts,2,Faculty N13,Mon/Wed
+ART-14,Arts Foundations 14,Arts,3,Faculty O14,Mon/Wed/Fri
+ART-15,Arts Foundations 15,Arts,3,Faculty P15,Mon/Wed/Fri
+COM-01,Commerce Foundations 1,Commerce,3,Faculty B01,Mon/Wed
+COM-02,Commerce Foundations 2,Commerce,3,Faculty C02,Mon/Wed/Fri
+COM-03,Commerce Foundations 3,Commerce,2,Faculty D03,Tue/Thu/Sat
+COM-04,Commerce Foundations 4,Commerce,4,Faculty E04,Mon/Wed
+COM-05,Commerce Foundations 5,Commerce,4,Faculty F05,Tue/Thu
+COM-06,Commerce Foundations 6,Commerce,4,Faculty G06,Tue/Thu
+COM-07,Commerce Foundations 7,Commerce,3,Faculty H07,Mon/Wed/Fri
+COM-08,Commerce Foundations 8,Commerce,3,Faculty I08,Mon/Wed/Fri
+COM-09,Commerce Foundations 9,Commerce,4,Faculty J09,Tue/Thu
+COM-10,Commerce Foundations 10,Commerce,2,Faculty K10,Tue/Thu
+COM-11,Commerce Foundations 11,Commerce,2,Faculty L11,Tue/Thu/Sat
+COM-12,Commerce Foundations 12,Commerce,4,Faculty M12,Mon/Wed
+COM-13,Commerce Foundations 13,Commerce,3,Faculty N13,Tue/Thu/Sat
+COM-14,Commerce Foundations 14,Commerce,3,Faculty O14,Tue/Thu
+COM-15,Commerce Foundations 15,Commerce,3,Faculty P15,Mon/Wed/Fri
