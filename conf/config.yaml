@@ -1,0 +1,63 @@
+# ---------------------------------------------------------------------------
+# Campus Attendance Intelligence configuration.
+# Every path is resolved relative to the repository root.
+# ---------------------------------------------------------------------------
+project:
+  name: "Campus Attendance Intelligence"
+  seed: 42
+  # Observation cutoff: features use attendance and LMS events up to this date.
+  cutoff_date: "2025-03-31"
+  # Label window: the 30 days AFTER the cutoff.
+  label_window_days: 30
+  # A student is at risk when future attendance falls below 75%.
+  attendance_threshold: 0.75
+  # Students enrolled for at least this many days enter the modelling cohort.
+  min_enrollment_days: 30
+  term_start_date: "2024-06-01"
+  launch_date: "2023-06-01"
+  n_students: 5000
+
+paths:
+  raw: data/raw
+  interim: data/interim
+  processed: data/processed
+  manifests: data/manifests
+  reports: reports
+  figures: reports/figures
+  models: models
+  warehouse: data/interim/campus_attendance.db
+
+api:
+  host: "127.0.0.1"
+  port: 8078
+  attendance_endpoint: "/api/v1/attendance"
+  # If the mock API is unreachable the loader falls back to the local JSON dump
+  # so the whole pipeline stays reproducible offline.
+  allow_fallback: true
+
+modeling:
+  target: "at_risk"
+  test_size: 0.2
+  cv_folds: 5
+  random_state: 42
+  smote: true
+  id_columns:
+    - student_id
+    - first_name
+    - last_name
+    - email
+  # Post-outcome or future-derived fields that must never be model inputs.
+  leakage_columns:
+    - final_attendance_rate
+    - disciplinary_action
+    - withdrawal_status
+    - advisor_outcome
+    - future_attendance_rate
+  primary_metric: "pr_auc"
+
+validation:
+  fail_on_error: true
+  max_error_rate: 0.02
+
+dashboard:
+  port: 8502

@@ -1,0 +1,207 @@
+# ---------------------------------------------------------------------------
+# Data-quality contract for the cleaned campus tables.
+# Used by src/campus_attendance/validate.py and by notebooks/01.
+# ---------------------------------------------------------------------------
+tables:
+  students:
+    key: student_id
+    columns:
+      student_id:
+        dtype: string
+        required: true
+        unique: true
+      email:
+        dtype: string
+        required: true
+        pattern: '^[^@\s]+@[^@\s]+\.[A-Za-z]{2,}$'
+      enrollment_date:
+        dtype: datetime
+        required: true
+      program:
+        dtype: string
+        required: true
+        allowed: [Computer Science, Business, Mechanical, Electronics, Arts, Commerce]
+      year_of_study:
+        dtype: numeric
+        min: 1
+        max: 4
+      hostel_resident:
+        dtype: numeric
+        min: 0
+        max: 1
+      commute_km:
+        dtype: numeric
+        min: 0
+        max: 120
+      prior_gpa:
+        dtype: numeric
+        min: 0
+        max: 10
+      scholarship:
+        dtype: numeric
+        min: 0
+        max: 1
+      guardian_education:
+        dtype: string
+        allowed: [School, Graduate, Postgraduate, Unknown]
+    rules:
+      - name: enrollment_before_cutoff
+        expr: "enrollment_date <= @cutoff"
+        description: "Enrollment cannot occur after the observation cutoff."
+      - name: enrollment_after_launch
+        expr: "enrollment_date >= @launch"
+        description: "Enrollment cannot precede the institute launch date."
+
+  courses:
+    key: course_id
+    columns:
+      course_id:
+        dtype: string
+        required: true
+        unique: true
+      course_name:
+        dtype: string
+        required: true
+      department:
+        dtype: string
+        required: true
+      credits:
+        dtype: numeric
+        min: 1
+        max: 8
+      instructor:
+        dtype: string
+        required: true
+      schedule_days:
+        dtype: string
+        required: true
+
+  attendance_events:
+    key: event_id
+    columns:
+      event_id:
+        dtype: string
+        required: true
+        unique: true
+      student_id:
+        dtype: string
+        required: true
+      course_id:
+        dtype: string
+        required: true
+      class_date:
+        dtype: datetime
+        required: true
+      status:
+        dtype: string
+        required: true
+        allowed: [Present, Absent, Late, Excused]
+      entry_minute:
+        dtype: numeric
+        min: -30
+        max: 180
+      session_hours:
+        dtype: numeric
+        min: 0.5
+        max: 6
+    rules:
+      - name: class_date_within_horizon
+        expr: "class_date <= @horizon"
+        description: "No attendance event may occur after the label horizon."
+      - name: present_has_entry
+        expr: "status != 'Present' or entry_minute.notna()"
+        description: "A present student must have an entry time."
+        severity: warning
+
+  lms_sessions:
+    key: session_id
+    columns:
+      session_id:
+        dtype: string
+        required: true
+        unique: true
+      student_id:
+        dtype: string
+        required: true
+      device_type:
+        dtype: string
+        allowed: [Mobile, Laptop, Tablet, Desktop, Unknown]
+      started_at:
+        dtype: datetime
+        required: true
+      study_minutes:
+        dtype: numeric
+        min: 0
+        max: 600
+      quiz_score:
+        dtype: numeric
+        min: 0
+        max: 100
+    rules:
+      - name: lms_before_horizon
+        expr: "started_at <= @horizon"
+        description: "LMS sessions cannot occur after the label horizon."
+
+  counseling_notes:
+    key: note_id
+    columns:
+      note_id:
+        dtype: string
+        required: true
+        unique: true
+      student_id:
+        dtype: string
+        required: true
+      created_at:
+        dtype: datetime
+        required: true
+      category:
+        dtype: string
+        allowed: [Academic, Personal, Health, Financial, Unknown]
+      sentiment_score:
+        dtype: numeric
+        min: -1
+        max: 1
+      resolution_hours:
+        dtype: numeric
+        min: 0
+        max: 500
+      notes:
+        dtype: string
+        required: true
+    rules:
+      - name: note_before_cutoff
+        expr: "created_at <= @cutoff"
+        description: "Advising notes after the cutoff are post-outcome information."
+
+  exam_marks:
+    key: exam_id
+    columns:
+      exam_id:
+        dtype: string
+        required: true
+        unique: true
+      student_id:
+        dtype: string
+        required: true
+      course_id:
+        dtype: string
+        required: true
+      exam_date:
+        dtype: datetime
+        required: true
+      marks:
+        dtype: numeric
+        min: 0
+        max: 100
+      max_marks:
+        dtype: numeric
+        min: 1
+        max: 200
+    rules:
+      - name: marks_within_maximum
+        expr: "marks <= max_marks"
+        description: "Scored marks cannot exceed the maximum."
+      - name: exam_before_horizon
+        expr: "exam_date <= @horizon"
+        description: "Exams cannot occur after the label horizon."

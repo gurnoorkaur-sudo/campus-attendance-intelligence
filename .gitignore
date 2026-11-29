@@ -1,0 +1,34 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ---- Notebooks ----
+.ipynb_checkpoints/
+
+# ---- MLflow ----
+mlruns/
+mlflow.db
+mlartifacts/
+
+# ---- Local databases / caches ----
+*.sqlite3
+data/interim/*.db
+!data/raw/*.db
+
+# Generator-only ground truth (never used by features or training)
+data/raw/_ground_truth.csv
+
+# ---- OS / editors ----
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# ---- Secrets ----
+.env
